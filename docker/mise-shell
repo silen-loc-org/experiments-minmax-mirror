@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+case "${1:-}" in
+  -c|-lc|-cl)
+    shell_flag=$1
+    shift
+    exec /usr/local/bin/mise exec -- /bin/sh "$shell_flag" "${1:-}"
+    ;;
+  *)
+    exec /usr/local/bin/mise exec -- /bin/sh "$@"
+    ;;
+esac

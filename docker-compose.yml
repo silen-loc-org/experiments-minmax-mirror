@@ -1,0 +1,32 @@
+services:
+  agent:
+    build:
+      context: .
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    stop_grace_period: 30s
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD:?Set OPENCODE_SERVER_PASSWORD in .env}
+      OPENCODE_PORT: 49374
+      GIT_HOST: ${GIT_HOST:?Set GIT_HOST in .env}
+      GIT_USERNAME: ${GIT_USERNAME:?Set GIT_USERNAME in .env}
+      GIT_PASSWORD: ${GIT_PASSWORD:?Set GIT_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${HOST_PORT:-49374}:49374"
+    tmpfs:
+      - /workspace:rw,exec,nosuid,nodev,size=8g,uid=10001,gid=10001,mode=0700
+      - /home/opencode:rw,exec,nosuid,nodev,size=2g,uid=10001,gid=10001,mode=0700
+      - /tmp:rw,exec,nosuid,nodev,size=1g,mode=1777
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
