@@ -63,6 +63,7 @@ Tailscale Serve terminates HTTPS on the Mac and forwards to the loopback-only Do
 
 - The container runs as the unprivileged `opencode` user, has a read-only root filesystem, drops Linux capabilities, and uses `no-new-privileges`.
 - `mise` (`v2026.10.7`) runs OpenCode shell commands in the selected repository directory and installs that repository's declared tools on demand. The image includes Git, curl, and mise, but no Node, Python, or other language runtime.
+- The `software-factory` skill is shipped in the image and available to the agent for substantial feature work; it guides product, architecture, program-design, and vertical-slice planning.
 - OpenCode (`2.0.26`) and mise versions are pinned in `Dockerfile`; update them intentionally and rebuild to upgrade.
 - The server health check uses the authenticated `/api/info` endpoint. Check status with `docker compose ps`.
 - The agent can execute repository code and has outbound network access for model APIs, Git remotes, and mise downloads. Only use repositories you trust; tailnet-only access does not constrain container egress.

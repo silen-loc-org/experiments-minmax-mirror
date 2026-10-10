@@ -8,7 +8,7 @@ set -eu
 
 mkdir -p /workspace "$XDG_CONFIG_HOME/opencode" "$MISE_DATA_DIR" "$MISE_CONFIG_DIR"
 if [ ! -e "$XDG_CONFIG_HOME/opencode/opencode.json" ]; then
-  printf '{"shell":"/usr/local/bin/mise-shell"}\n' \
+  printf '{"shell":"/usr/local/bin/mise-shell","skills":["/usr/local/share/opencode/skills"]}\n' \
     > "$XDG_CONFIG_HOME/opencode/opencode.json"
 fi
 cd /workspace

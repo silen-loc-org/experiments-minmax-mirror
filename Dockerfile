@@ -32,6 +32,7 @@ ENV HOME=/home/opencode \
 COPY --chmod=0755 docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY --chmod=0755 docker/git-credential-env /usr/local/bin/git-credential-env
 COPY --chmod=0755 docker/mise-shell /usr/local/bin/mise-shell
+COPY skills/software-factory/SKILL.md /usr/local/share/opencode/skills/software-factory/SKILL.md
 
 USER opencode
 WORKDIR /workspace
